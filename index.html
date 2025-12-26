@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สยามรสเลิศ | Thai Cuisine</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+  <main>
+
+    <!-- หน้าเข้าสู่ระบบ -->
+    <section id="loginSection" class="page-section">
+        <h2>เข้าสู่ระบบ</h2>
+        <p>กรุณาล็อกอินก่อนใช้งาน</p>
+        <button onclick="openLogin()">เปิดหน้าล็อกอิน</button>
+    </section>
+
+    <!-- หน้าเมนูอาหาร -->
+    <section id="menuSection" class="page-section">
+        <h2>รายการเมนูอาหาร</h2>
+        <ul>
+            <li>🍜 ต้มยำกุ้ง</li>
+            <li>🍛 แกงเขียวหวาน</li>
+            <li>🍍 ข้าวผัดสับปะรด</li>
+        </ul>
+    </section>
+
+    <!-- หน้าโปรโมชั่น -->
+    <section id="promotionSection" class="page-section">
+        <h2>โปรโมชั่นพิเศษ</h2>
+        <p>🎉 ลด 20% ทุกวันจันทร์</p>
+    </section>
+
+    <!-- หน้าสาขา -->
+    <section id="branchSection" class="page-section">
+        <h2>สาขาของเรา</h2>
+        <ul>
+            <li>📍 สยามพารากอน</li>
+            <li>📍 นิมมาน เชียงใหม่</li>
+            <li>📍 ภูเก็ต</li>
+        </ul>
+    </section>
+
+</main>
+
+</head>
+<body>
+<div class="user-box" id="userBox">
+    <span id="usernameDisplay"></span>
+    <button onclick="logout()">ออก</button>
+</div>
+
+    <div class="menu-trigger">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        
+        <nav class="sidebar">
+    <ul>
+        <li><a href="login.html">เข้าสู่ระบบ</a></li>
+        <li><a href="menu.html">รายการเมนูอาหาร</a></li>
+        <li><a href="promotion.html">โปรโมชั่นพิเศษ</a></li>
+        <li><a href="branch.html">สาขาของเรา</a></li>
+    </ul>
+</nav>
+
+    </div>
+
+    <header class="slider-container">
+        <div class="slider">
+            <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(https://s359.kapook.com/pagebuilder/bfc6a9f5-2465-4c9b-84dc-d090e6b78d85.jpg)">
+                <h1>ต้มยำกุ้งแม่น้ำ</h1>
+                <p>รสชาติไทยแท้ ต้นตำรับชาววัง</p>
+            </div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(https://s359.kapook.com/pagebuilder/9f824e56-6919-46c9-910b-d962b508260e.jpg)">
+                <h1>แกงเขียวหวานไก่</h1>
+                <p>หอมเครื่องแกง กะทิสดเข้มข้น</p>
+            </div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(https://www.hiqfood.com/wp-content/uploads/2022/06/SSP_3654.jpg)">
+                <h1>ข้าวผัดสับปะรด</h1>
+                <p>เมนูยอดฮิตที่ใครก็ต้องลอง</p>
+            </div>
+        </div>
+    </header>
+    
+    <section class="booking-section">
+        <h2>จองคิวล่วงหน้า</h2>
+        <form id="bookingForm" class="booking-form">
+            <select id="branch" required>
+                <option value="">เลือกสาขา</option>
+                <option value="bangkok">สาขาสยามพารากอน</option>
+                <option value="chiangmai">สาขานิมมาน</option>
+                <option value="phuket">สาขาภูเก็ต</option>
+            </select>
+            <input type="date" id="date" required>
+            <input type="time" id="time" required>
+            <input type="number" id="guests" placeholder="จำนวนท่าน" min="1" required>
+            <button type="submit" class="btn-submit">ยืนยันการจองคิว</button>
+        </form>
+    </section>
+    <div class="modal" id="loginModal">
+    <div class="modal-content">
+        <h3>เข้าสู่ระบบ</h3>
+        <input id="username" placeholder="ชื่อผู้ใช้">
+        <button onclick="login()">เข้าสู่ระบบ</button>
+        <button class="close" onclick="closeLogin()">ปิด</button>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

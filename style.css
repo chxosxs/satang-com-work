@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Kanit', sans-serif;
+}
+
+/* เมนู 3 ขีด และ Sidebar */
+.menu-trigger {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.bar {
+    width: 30px;
+    height: 4px;
+    background-color: #d4a017; /* สีทองไทย */
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+.sidebar {
+    position: absolute;
+    top: 0;
+    left: -250px; /* ซ่อนไว้ทางซ้าย */
+    width: 220px;
+    background: rgba(255, 255, 255, 0.95);
+    height: auto;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    transition: 0.4s ease;
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* เมื่อเอาเมาส์ไปสัมผัสที่บริเวณปุ่ม 3 ขีด */
+.menu-trigger:hover .sidebar {
+    left: 50px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 20px 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 15px 25px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+    background-color: #d4a017;
+    color: white;
+}
+
+/* Slider แบนเนอร์เลื่อน */
+.slider-container {
+    height: 80vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide h1 { font-size: 3rem; margin-bottom: 10px; }
+
+/* ส่วนจองคิว */
+.booking-section {
+    padding: 50px 20px;
+    background: #f9f9f9;
+    text-align: center;
+}
+
+.booking-form {
+    max-width: 600px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.booking-form input, .booking-form select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.btn-submit {
+    grid-column: span 2;
+    padding: 15px;
+    background: #8b0000; /* สีแดงเข้ม */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.btn-submit:hover { background: #660000; }
+/* ---------- LOGIN MODAL ---------- */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 320px;
+    text-align: center;
+    animation: pop 0.3s ease;
+}
+
+.modal-content h3 {
+    margin-bottom: 15px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.modal-content button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.modal-content button:first-of-type {
+    background: #8b0000;
+    color: white;
+}
+
+.modal-content .close {
+    background: #ddd;
+    margin-left: 5px;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+/* ---------- USER BOX (ขวาบน) ---------- */
+.user-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.95);
+    padding: 10px 15px;
+    border-radius: 20px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    z-index: 1500;
+    font-weight: 600;
+}
+
+.user-box button {
+    background: #8b0000;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.user-box button:hover {
+    background: #660000;
+}
+/* ---------- PAGE SECTION ---------- */
+.page-section {
+    display: none;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.page-section.active {
+    display: block;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+.page-section {
+    min-height: 100vh;
+    padding: 80px 20px;
+}
